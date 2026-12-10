@@ -38,7 +38,7 @@ contexto limpo, sem o que foi pensado durante a implementação.
 ## Onde parar
 
 - Modo PR: com o review postado como comentário no PR (pelo subagente) e o resumo repassado
-  (N bloqueantes, N deveria, N nits e a recomendação). Com bloqueantes, o próximo passo é
+  (N bloqueantes, N deveria, N nits, N perguntas e a recomendação). Com bloqueantes, o próximo passo é
   `/corrigir`; sem eles, o merge (do usuário).
 - Modo local: com o review na conversa, sem nada postado. Com bloqueantes: `/corrigir` e
   `/revisar` de novo. Sem bloqueantes: `/abrir-pr`; depois do PR aberto, o `/revisar` roda no

@@ -30,6 +30,15 @@ pedir; passar o número é pedir (ex.: hotfix).
    spec citada em **Spec:**, os ADRs e os docs de design citados.
 4. Se a issue citar um AC que não existe na spec, pare: "A issue #<N> cita <AC>, que não existe
    em <spec>: escreva o AC na spec (no PR desta task ou pelo /planejar M<n>)."
+   **Dúvida antes de codar (mini-entrevista, só com gatilho).** Procure na spec da feature (nas
+   seções que a issue toca) `> Pendente:` e `TODO:`, e confira se algum AC é ambíguo ou conflita
+   com um ADR, ou se a issue exige um estado (vazio, erro, carregando) sem descrição nem tela.
+   Nada disso: siga. Com algo que **bloqueia** a implementação: até 3 perguntas, com palpite
+   "(Recomendado)" e evidência, antes de escrever código. A resposta vai para a spec, no PR desta
+   task: o Pendente é resolvido, ou o AC é reescrito. AC novo só com o "sim" do usuário (ele pode
+   preferir o `/planejar M<n>`); decisão técnica vira ADR, propondo e perguntando antes de criar.
+   "Decido depois": implemente o que não depende da dúvida, deixe o `> Pendente:` e diga no
+   relatório final. Dúvida que não bloqueia não vira pergunta: anote como sugestão.
 5. `git switch -c task/<N>-<slug>` (se ainda não existe) e `./scripts/task-status.sh <N> doing`.
 6. Implemente seguindo os ACs, com testes do que mudou. Se o comportamento mudou, atualize a
    spec (Resumo, Estados, Ações, ACs vigentes) e o `updated:`.
@@ -61,5 +70,5 @@ ficou em aberto e o próximo passo (`/qa` opcional, ou `/abrir-pr`).
 - Dar push ou abrir PR.
 - Fazer algo fora do escopo dos ACs (anote como sugestão).
 - Começar um hotfix sem a confirmação do usuário, ou dar push no commit `wip:`.
-- Criar AC novo sem passar pelo `/planejar`.
+- Criar AC novo por conta própria: só com o "sim" do usuário na mini-entrevista, ou pelo `/planejar`.
 - Mexer no board à mão.

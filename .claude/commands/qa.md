@@ -32,7 +32,9 @@ Tester. Exercita cada AC no app rodando e reporta. **Não corrige código.**
 Com os prints na `pr-assets` e o relatório entregue:
 - o que passou, com o caminho do print de cada AC;
 - o que falhou, com passos para reproduzir;
-- sugestões de UX, com o motivo (não viram código sem o usuário pedir).
+- sugestões de UX, com o motivo (não viram código sem o usuário pedir);
+- perguntas em aberto: AC ambíguo (não dá para saber o resultado esperado) ou ambiente
+  indisponível (ex.: dispositivo), com a opção que você assumiu. Não adivinhe o esperado.
 
 Se algo falhou, o próximo passo é `/corrigir`; senão, `/abrir-pr`.
 

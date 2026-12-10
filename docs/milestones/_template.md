@@ -17,6 +17,10 @@ doc como histórico (`status: encerrado`); depois disso ele não é mais atualiz
 
 ## Fora de escopo
 
+## Decisões do planejamento
+
+<!-- mini-entrevista do /planejar M<n>: pergunta → resposta → onde foi registrada (spec, ADR, issue). Vazio se não houve gatilho. -->
+
 ## Questões em aberto
 
 > Pendente: ...

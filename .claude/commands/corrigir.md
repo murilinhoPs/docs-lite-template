@@ -20,7 +20,10 @@ aberto dela, se houver.
    - bloqueantes do último review (`gh api repos/{owner}/{repo}/pulls/<pr>/reviews`, o mais recente);
    - falhas do último `/qa`;
    - o que o usuário relatou.
-2. Corrija **só isso**, na mesma branch, com teste para cada bloqueante quando couber.
+2. Corrija **só isso**, na mesma branch, com teste para cada bloqueante quando couber. Se um
+   ponto tem mais de uma solução razoável (ex.: nit com alternativas, sugestão de UX do QA),
+   pergunte uma vez, com a opção recomendada, antes de mexer; sem resposta, não corrija esse ponto.
+   Não pergunte o que o relatório já resolve (o `/ciclo` já traz a opção recomendada de cada achado).
 3. Rode os testes e faça commit.
 4. Se o PR existe:
    1. `git push`;

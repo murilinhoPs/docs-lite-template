@@ -58,6 +58,12 @@ Cada comando, em `.claude/commands/`, tem papel, argumentos, passos, onde parar 
 | `/fechar [pr]` | Pós-merge: sync do board e nits que viram issue (se você aprovar). No fim do milestone, confere o critério de saída e o go/no-go e os guarda no milestone fechado. |
 | `/ciclo [issue] \| fechar [pr]` | Atalho do ciclo da task (orquestrador): `/implementar`, depois os subagentes `revisor` (local) e `qa` em paralelo; para com os achados por severidade e corrige só o que você escolher (no máximo 2 voltas); abre o PR só com o seu "sim" e espera o merge; `fechar` roda o `/fechar`. |
 
+**Mini-entrevista.** O `/preparar` é a entrevista completa. O `/planejar M<n>` (triagem de
+`> Pendente:`, ADRs `Proposta` e follow-ups), o `/implementar` (dúvida que bloqueia o código) e o
+`/corrigir` (ponto com mais de uma solução) perguntam, mas só com gatilho concreto, em até 3 ou 4
+perguntas com palpite recomendado. `/revisar` e `/qa` não perguntam: devolvem "Pergunta" e
+"Perguntas em aberto" no relatório. As regras estão na seção "Mini-entrevista" do `CLAUDE.md`.
+
 **Em outros agentes** (Codex, opencode, Hermes, Cursor): o `AGENTS.md` manda seguir o
 `CLAUDE.md`. Sem slash commands, o agente segue `.claude/commands/<x>.md`; sem subagentes, o
 `/revisar` roda numa sessão nova.
