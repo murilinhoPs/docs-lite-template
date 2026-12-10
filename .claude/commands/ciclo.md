@@ -45,14 +45,16 @@ decide o próximo passo. Toda decisão de corrigir, abrir o PR e fazer o merge �
    | Crítico | bloqueante do revisor; AC que falhou no QA |
    | Médio | "deveria" do revisor |
    | Baixo/UI | nit do revisor; sugestão de UX do QA |
+   | Pergunta | "Pergunta" do revisor; "Perguntas em aberto" do QA |
 
 4. **Decidir.**
-   - **Sem nenhum achado** (revisor sem bloqueante, "deveria" nem nit; QA com todos os ACs
+   - **Sem nenhum achado** (revisor sem bloqueante, "deveria", nit nem pergunta; QA com todos os ACs
      passando e sem sugestão): vá para o passo 6.
-   - **Com qualquer achado: pare.** Mostre o relatório por severidade (Crítico, Médio, Baixo/UI),
+   - **Com qualquer achado: pare.** Mostre o relatório por severidade (Crítico, Médio, Baixo/UI) e as Perguntas,
      com arquivo, linha e a opção de resolução recomendada para cada ponto, e pergunte: "Como
      deseja proceder? Quais dos pontos acima devemos corrigir agora?" (`AskUserQuestion` com
      `multiSelect`, quando houver; mais de 4 pontos: agrupe por severidade ou pergunte em texto).
+     As **Perguntas** vêm antes: a resposta pode mudar o que corrigir, e não vira código sozinha.
      **Não mexa em código antes da resposta.** Nit e "deveria" também esperam a escolha: nada é
      corrigido sem o usuário pedir. O que não for escolhido fica no parecer como **não corrigido**.
      Se o usuário não escolher nada, vá para o passo 6.
@@ -70,7 +72,7 @@ decide o próximo passo. Toda decisão de corrigir, abrir o PR e fazer o merge �
    Máximo de **2 voltas** de correção. Passou disso, pare e pergunte como seguir.
 6. **Parecer final.** Diga:
    - o `<sha7>` revisado e testado (os dois têm de ser o mesmo commit);
-   - o que o `revisor` aprovou (N bloqueantes, N deveria, N nits) e o que o `qa` aprovou (ACs que
+   - o que o `revisor` aprovou (N bloqueantes, N deveria, N nits, N perguntas) e o que o `qa` aprovou (ACs que
      passaram, com o print de cada um);
    - os achados **não corrigidos**, com a severidade;
    - a pasta dos prints (`pr-assets/issue-<N>/<sha7>/`), ou "n/a: PR só de docs".

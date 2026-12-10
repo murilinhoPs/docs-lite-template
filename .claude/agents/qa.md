@@ -49,7 +49,9 @@ testar. Nada mais: forme a sua opinião pelo que está no repositório, na issue
 O relatório do `/qa`, citando o `<sha7>` testado:
 - o que passou, com o caminho do print de cada AC;
 - o que falhou, com passos para reproduzir (e o que o console ou a rede mostraram);
-- sugestões de UX, com o motivo.
+- sugestões de UX, com o motivo;
+- **Perguntas em aberto**: AC ambíguo ou ambiente indisponível, com a opção que você assumiu.
+  Você não conversa com o usuário: quem pergunta é o `/ciclo`.
 
 ## Nunca
 

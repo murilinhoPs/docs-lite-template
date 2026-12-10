@@ -28,7 +28,7 @@ opinião pelo que está no repositório e no GitHub.
 6. Escreva o review num arquivo temporário fora do repo (`review.md`), com as três seções e, no
    fim, a recomendação, e poste travado no head:
    `gh api repos/{owner}/{repo}/pulls/<pr>/reviews -f commit_id=<head> -f event=COMMENT -F body=@review.md`.
-7. Devolva um resumo curto: N bloqueantes, N deveria, N nits, se recomenda o merge e o link do review.
+7. Devolva um resumo curto: N bloqueantes, N deveria, N nits, N perguntas, se recomenda o merge e o link do review.
 
 ## Modo local
 
@@ -46,7 +46,7 @@ opinião pelo que está no repositório e no GitHub.
    de testes da stack estiver documentado em `docs/overview.md`, você pode rodá-lo e relatar o
    resultado, sem editar nada; sem comando documentado, diga que não rodou.
 6. **Não poste nada.** Devolva o review completo (as três seções) e o resumo: N bloqueantes,
-   N deveria, N nits, se recomenda abrir o PR, citando o sha7 revisado.
+   N deveria, N nits, N perguntas, se recomenda abrir o PR, citando o sha7 revisado.
 
 ## O que verificar
 
@@ -67,6 +67,9 @@ Sempre com arquivo, linha e motivo:
   correção vai na mesma branch; depois do push, o review é refeito.
 - **Deveria:** melhoria que não bloqueia. Vira issue só se o usuário pedir (no `/fechar`).
 - **Nit:** estilo ou detalhe. Só é reportado.
+- **Pergunta:** algo que o diff, a issue e a spec não permitem julgar (intenção, requisito
+  ambíguo). Não bloqueia. Escreva a pergunta e a opção que você assumiu; quem responde é o
+  usuário, pelo `/ciclo` ou pelo `/corrigir`. Você não conversa com o usuário.
 
 ## Nunca
 

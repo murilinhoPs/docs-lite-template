@@ -65,6 +65,22 @@ assim) e a tabela Features do `docs/prd.md` preenchida.
    (`gh api "repos/{owner}/{repo}/issues?state=open&labels=prio:baixa"`) e os `> Pendente:` que sobraram.
    Leia também, na seção "Para o /planejar" do `docs/preparo.md`, as linhas de **"Trabalho a
    construir"** cujas features entram neste milestone: elas entram na quebra em issues.
+1b. **Triagem (mini-entrevista, só com gatilho).** Antes de escrever, liste o que precisa de
+   decisão para as issues deste milestone nascerem sem chute:
+   - `> Pendente:` e `TODO:` nas specs das features do milestone e na seção "Questões em aberto"
+     do doc do milestone anterior (os **herdados**);
+   - ADRs `Proposta` que o milestone cita como dependência;
+   - follow-ups `prio:baixa` sem linha no roadmap: quais entram;
+   - ACs ambíguos ou que contradizem uma spec ou um ADR.
+
+   Lista vazia: siga para o passo 2. Com itens: uma rodada de até 4 perguntas (mais de 4, priorize
+   as que bloqueiam issue e deixe o resto como `> Pendente:`), agrupadas por feature, com palpite
+   "(Recomendado)" e evidência. Para cada Pendente herdado, as opções são **decidir agora**,
+   **descartar** (com o motivo) ou **virar issue ou spike** neste milestone; não o copie adiante
+   sem decisão. A resposta vai para a spec (Pendente resolvido ou AC novo, que nasce aqui), para
+   um ADR (`Proposta` ou `Aceita`, como diz o `CLAUDE.md`) ou para uma issue, e cada decisão
+   entra na seção "Decisões do planejamento" do doc do milestone. Pendente que sobrar volta com
+   `(herdado do M<n-1>)` e o que falta decidir.
 2. Escreva `docs/milestones/m<n>.md` a partir de `docs/milestones/_template.md`, curto. AC novo
    de feature nasce na spec da feature (`AC-F<n>-NN`, próximo ID livre); o doc só referencia.
 3. Quebre em **issues pequenas** (uma por feature ou tela), cada uma com: título `[feat] ...`,
@@ -73,7 +89,7 @@ assim) e a tabela Features do `docs/prd.md` preenchida.
    `type:design`). Corpo no formato de `docs/prompts/issue-feature.md`. Follow-ups `prio:baixa`
    que entram neste milestone vão com `./scripts/new-issue.sh --existing <N>`. Issue que veio de
    uma linha de "Trabalho a construir" cita a fonte no corpo (`Fonte: <arquivo §seção>`, em Contexto).
-4. Mostre o doc e a lista de issues e **pare** até o "pode seguir". Nada é criado antes.
+4. Mostre o doc, as decisões da triagem e a lista de issues e **pare** até o "pode seguir". Nada é criado antes.
 5. Depois do ok, numa branch `plan/m<n>` a partir da `main` atualizada:
    1. o encerramento do milestone anterior, a partir da descrição dele no GitHub: o doc
       `docs/milestones/m<n-1>.md` com `status: encerrado` (vira histórico) e, no M1, o ADR `Aceita`
@@ -107,6 +123,8 @@ assim) e a tabela Features do `docs/prd.md` preenchida.
 - Criar qualquer coisa (branch, arquivo, issue, milestone) antes do "pode seguir".
 - Usar os subcomandos do gh que usam GraphQL para issues: issues só com `./scripts/new-issue.sh`.
 - Mexer no board à mão: ele só muda pelo `./scripts/sync-board.sh`.
+- Copiar um `> Pendente:` herdado para o milestone novo sem decidir, descartar ou virar issue.
+- Perguntar o que os docs já respondem, ou passar de 4 perguntas numa rodada.
 - Inventar requisito: o que falta vira `> Pendente:` ou `TODO:`. Reaproveitar ID de feature ou de AC.
 - Misturar código num PR de planejamento, ou dar push na `main`.
 - Alterar a seção "Para o /planejar" do `docs/preparo.md`: ela é registro do material importado.

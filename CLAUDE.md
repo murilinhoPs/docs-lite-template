@@ -166,6 +166,31 @@ usa `gh project` e só roda onde o board é acessível.
   temos (ex.: Mac/iOS). Quando um AC ou print não puder ser feito por isso, o PR diz
   `n/a: <motivo> — #<fila>`.
 
+## Mini-entrevista: quando perguntar
+
+Perguntar interrompe o usuário, então só com um **gatilho concreto**. O `/preparar` é a entrevista
+completa; três comandos têm uma mini-entrevista, e sem gatilho ela não acontece.
+
+| Comando | Gatilho | Onde a resposta fica |
+|---|---|---|
+| `/planejar M<n>` | `> Pendente:` ou `TODO:` de feature do milestone, Pendente herdado do milestone anterior, ADR `Proposta` de que o milestone depende, follow-up `prio:baixa` sem linha no roadmap, AC ambíguo | spec, ADR ou issue; seção "Decisões do planejamento" do `docs/milestones/m<n>.md` |
+| `/implementar` | `> Pendente:` ou `TODO:` na spec da feature, AC ambíguo ou em conflito com um ADR, estado (vazio, erro, carregando) que a issue exige e ninguém descreveu | spec, no PR da task (Pendente resolvido; AC novo só com o "sim" do usuário); ADR, se for decisão técnica |
+| `/corrigir` | o ponto apontado tem mais de uma solução razoável | o próprio commit de correção |
+
+Regras comuns:
+
+- No máximo **4 perguntas por rodada** (3 no `/implementar` e no `/corrigir`), com
+  `AskUserQuestion` quando houver. Quando os docs permitem um palpite, ele é a primeira opção
+  "(Recomendado)", com a evidência (`arquivo §seção`).
+- Só pergunte o que os docs não respondem. Dúvida que não bloqueia o trabalho vira sugestão no
+  relatório, não pergunta.
+- "Decido depois" vira `> Pendente:` no mesmo lugar, com o que falta decidir. Decisão técnica
+  duradoura segue a regra dos ADRs (proponha e pergunte antes de criar).
+- Sem ninguém para responder (sessão não interativa), pare e não invente a resposta.
+- `/revisar` e `/qa`, e os subagentes `revisor` e `qa`, **não perguntam** (rodam com contexto
+  limpo e não falam com o usuário): devolvem **Pergunta** (revisor) ou **Perguntas em aberto**
+  (qa) no relatório, e quem pergunta é o `/ciclo` ou o comando principal.
+
 ## Regras gerais
 
 - Decisão técnica nova e duradoura → proponha um ADR (`Proposta`) em `docs/adr/` e pergunte antes
